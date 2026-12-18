@@ -1,0 +1,19 @@
+# Competition data and all pipeline outputs (downloaded from Google Drive, see README.md)
+data/
+data_full/
+submissions/
+submissions_full/
+*.zip
+
+# Model files and large arrays
+*.safetensors
+*.bin
+*.pt
+*.npz
+*.npy
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
