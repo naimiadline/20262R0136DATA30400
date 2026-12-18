@@ -1,0 +1,16 @@
+# Python 3.10+. Tested on AWS SageMaker (conda_pytorch kernel, NVIDIA L4 24 GB) and Google Colab.
+numpy
+pandas
+scipy
+scikit-learn
+torch>=2.1
+transformers>=4.41
+sentencepiece
+protobuf>=7.36.1        # needed by the DeBERTa-v3 tokenizer with recent sentencepiece
+nltk                    # Snowball stemmer (BM25, Steps 2-3)
+bm25s                   # correctness check of the sparse-matrix BM25 (Step 2)
+lightgbm                # Step 6 (ablation)
+matplotlib
+gdown                   # download of saved outputs from Google Drive
+jupyter
+nbconvert
