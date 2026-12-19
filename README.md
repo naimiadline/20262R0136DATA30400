@@ -6,18 +6,8 @@ Matching groups of five user reviews to the reviewed product among 50,000 catalo
 
 ## Pipeline
 
-```
- 5 reviews ─┬─► BM25 on product metadata (top-100) ─────────────┐
-            ├─► BM25 on training-product reviews (top-50) ──────┤
-            ├─► fine-tuned Contriever bi-encoder (top-100) ─────┼─► Stage 1: thresholded score fusion
-            ├─► (dense review channel, weight 0) ───────────────┤      + category agreement term
-            └─► review → category classifier ─┐                 │            │ top-50 candidates
- catalog ──────► product → category classifier ┴► agreement ───┘            ▼
-                                                    DeBERTa-v3-base cross-encoder (listwise loss)
-                                                    final score = z(CE) + 1.0 · z(stage 1)
-                                                                 ▼
-                                                        top-10 product IDs
-```
+![Framework](figures/framework.png)
+
 
 | Step | Notebook | What it does | Hardware / time |
 |---|---|---|---|
